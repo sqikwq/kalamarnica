@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 COMPOSE := docker compose
 
-.PHONY: install dev test build typecheck up down logs restart ps health
+.PHONY: install dev test build typecheck check up down logs restart ps health
 
 install:
 	npm ci
@@ -17,6 +17,8 @@ build:
 
 typecheck:
 	npm run typecheck
+
+check: typecheck test build
 
 up:
 	$(COMPOSE) up -d --build

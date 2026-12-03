@@ -5,6 +5,9 @@ i pozwala zarządzać serwerem z Discorda. Działa wyłącznie przez publiczne A
 exaroton (REST + WebSocket): **bez RCON, bez modów i bez dostępu do plików
 serwera**. Działa z vanilla Minecraftem, także w trybie offline.
 
+> **Kontekst dla agentów:** [`AGENTS.md`](AGENTS.md) — kontrakty runtime,
+> mapa plików, zasady bezpieczeństwa i protokół zmian.
+
 ## Spis treści
 
 - [Co potrafi](#co-potrafi)
@@ -116,6 +119,7 @@ npm run build        # kompilacja do dist/
 Do uruchomienia bota potrzebny jest plik `.env` — skopiuj `.env.example`
 i uzupełnij wartości. Ten sam zestaw poleceń jest dostępny przez `make`
 (`make install`, `make dev`, `make test`, `make typecheck`, `make build`).
+Pełna weryfikacja przed commitem: `make check` (typecheck + test + build).
 
 ## Konfiguracja Discorda
 
