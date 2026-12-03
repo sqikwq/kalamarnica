@@ -1,0 +1,18 @@
+node_modules
+dist
+.env
+.env.*
+.git
+.gitignore
+*.log
+logs
+coverage
+test
+
+# Deployment / documentation files are not needed in the image.
+Dockerfile
+.dockerignore
+docker-compose.yml
+Makefile
+README.md
+deploy

@@ -1,0 +1,44 @@
+[Unit]
+Description=Kalamarnica - Discord bot for Minecraft on exaroton
+Documentation=file:///opt/kalamarnica/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kalamarnica
+Group=kalamarnica
+WorkingDirectory=/opt/kalamarnica
+EnvironmentFile=/opt/kalamarnica/.env
+Environment=NODE_ENV=production
+Environment=TZ=Europe/Warsaw
+ExecStart=/usr/bin/node dist/index.js
+Restart=always
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=20
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=kalamarnica
+
+# Hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target
